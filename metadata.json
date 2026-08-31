@@ -1,0 +1,6 @@
+{
+  "name": "زاد الخطیب - آیات و احادیث برائے تقاریر",
+  "description": "مستند قرآنی آیات مع اعراب و ترجمہ کنز الایمان، احادیثِ مبارکہ مع حوالہ جات، اور صوفی و سیفی نکات برائے تیاری خطبات و تقاریر",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

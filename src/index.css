@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-arabic-quran {
+    font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  }
+  .font-arabic-scheherazade {
+    font-family: 'Scheherazade New', 'Amiri', serif;
+  }
+  .font-urdu-nastaliq {
+    font-family: 'Noto Nastaliq Urdu', 'Gulzar', serif;
+  }
+  .font-urdu-naskh {
+    font-family: 'Noto Naskh Arabic', 'Amiri', sans-serif;
+  }
+}
+
+/* Base Quranic text styling for Tajweed and Harakat clarity */
+.quran-text {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  line-height: 2.2;
+  letter-spacing: 0.02em;
+  word-spacing: 0.1em;
+  text-rendering: optimizeLegibility;
+}
+
+.urdu-text {
+  font-family: 'Noto Nastaliq Urdu', 'Gulzar', 'Noto Naskh Arabic', serif;
+  line-height: 2.4;
+  word-spacing: 0.05em;
+}
+
+.urdu-naskh-text {
+  font-family: 'Noto Naskh Arabic', 'Amiri', sans-serif;
+  line-height: 1.8;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.45);
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .page-break-after {
+    page-break-after: always;
+  }
+}
