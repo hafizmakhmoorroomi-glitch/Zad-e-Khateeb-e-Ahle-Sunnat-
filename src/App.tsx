@@ -119,10 +119,20 @@ export default function App() {
         }),
       });
 
-      const data = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+      let data: any = null;
 
-      if (!response.ok || data.error) {
-        throw new Error(data.error || 'مواد کی تیاری میں دشواری پیش آئی۔');
+      if (contentType.includes('application/json')) {
+        data = await response.json();
+      } else {
+        await response.text();
+        throw new Error(
+          'سرور سے رابطہ نہ ہو سکا۔ اگر آپ Vercel استعمال کر رہے ہیں تو پروجیکٹ سیٹنگز میں GEMINI_API_KEY کا موجود ہونا یقینی بنائیں اور نیا کوڈ گٹ ہب پر پش کریں۔'
+        );
+      }
+
+      if (!response.ok || data?.error) {
+        throw new Error(data?.error || 'مواد کی تیاری میں دشواری پیش آئی۔');
       }
 
       setCurrentTopic(data);
